@@ -4,11 +4,19 @@ Connect to the Plex Search scientific research platform via MCP, or call its RES
 
 ## Setup
 
-Add Plex as an MCP server in your Gemini CLI config:
-- Production: `https://plexsearch.com/mcp`
-- Customer cell: `https://<cell>.plexsearch.com/mcp`
+Install this extension; it registers the Plex MCP server and the Plex Search skills:
 
-Authentication: API key via `x-api-key` header, or OAuth.
+```
+gemini extensions install https://github.com/plex-research/plex-search
+gemini extensions config plex-search   # stores your API key in the system keychain
+```
+
+- Production (default): `https://plexsearch.com/mcp`
+- Customer cell: set the "Plex MCP URL" setting to `https://<cell>.plexsearch.com/mcp`
+
+Authentication: API key via the `x-api-key` header (the `PLEX_API_KEY` extension setting, or the
+`PLEX_API_KEY` environment variable). If the key is unset, requests go out with an empty header and
+every tool call returns 401.
 
 ## Available Tools
 
