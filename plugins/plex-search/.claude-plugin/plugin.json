@@ -17,7 +17,6 @@
     "mcp"
   ],
   "license": "MIT",
-  "documentationUrl": "https://plexsearch.com/docs",
   "mcpServers": {
     "plex": {
       "type": "http",
@@ -35,6 +34,5 @@
       "sensitive": true,
       "required": false
     }
-  },
-  "privacyPolicyUrl": "https://plexresearch.com/privacy-policy"
+  }
 }

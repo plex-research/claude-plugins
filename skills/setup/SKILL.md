@@ -19,7 +19,7 @@ If you are not sure which one the user is in, ask.
 
 ## claude.ai and Cowork
 
-Tell the user to add Plex as a custom connector. Do not try to write a config file.
+Tell the user to add Plex as a custom connector in the app's settings.
 
 1. Open **Settings → Connectors** and select **Add custom connector**.
    On a Team or Enterprise plan, an Owner adds the connector for the organization first.
@@ -27,26 +27,26 @@ Tell the user to add Plex as a custom connector. Do not try to write a config fi
 2. Name: `Plex`. URL: `https://plexsearch.com/mcp`, or `https://<cell>.plexsearch.com/mcp`
    if their organization has its own cell (see "Cell-Specific Examples").
 3. Select **Add**, then **Connect**, and sign in to Plex when the browser asks.
-   Custom connectors use OAuth. An `x-api-key` header is not supported here.
+   Custom connectors sign in with OAuth. An API key is not supported here.
 4. In a chat, turn on the Plex connector in the tools menu, then verify as described in
    "Verify Connection".
 
 ## Claude Code
 
-The `plex-search` plugin declares the Plex MCP server itself (server name `plex`), so there is
-no config file to edit.
+The `plex-search` plugin provides the Plex MCP server itself (server name `plex`), so the user
+has nothing to configure by hand.
 
 1. The plugin connects to `https://plexsearch.com/mcp`. When the user enables it, Claude Code asks
    for one optional value:
    - **Plex API key (optional)**: leave it empty to sign in with OAuth (recommended). Only for
      a machine that can't open a browser, the user pastes the key from Plex Search >
-     Profile > API Key. Claude Code stores it in the system's secure storage and sends it as
-     the `x-api-key` header. Do not ask for the key in the chat, and do not read or print it.
-2. With no API key, tell the user to run `/mcp`, select `plex`, and sign in to Plex in the
-   browser.
-3. If the user's organization has its own cell, add that server too:
-   `claude mcp add --transport http plex-<cell> https://<cell>.plexsearch.com/mcp`, then `/mcp`
-   to sign in. Use the cell's server for that organization's data.
+     Profile > API Key. Do not ask for the key in the chat, and do not read or print it.
+2. With no API key, tell the user to open the MCP server list in Claude Code, select `plex`, and
+   sign in to Plex in the browser.
+3. If the user's organization has its own cell, tell them to add a second MCP server for it, using
+   the URL `https://<cell>.plexsearch.com/mcp` (see "Cell-Specific Examples") and Claude Code's
+   MCP documentation, then sign in to Plex there. Use the cell's server for that organization's
+   data.
 
 ## Verify Connection
 
