@@ -82,15 +82,8 @@ from the `resolve` response rather than constructing it.
 
 ## Long-Running Tasks
 
-`guide_agent` and `search_analyst` can run from minutes to hours.
-
-- If your client supports MCP tasks (Claude Code v2.1.304+ and other hosts on protocol
-  2026-07-28 with the tasks extension), the call becomes a task: the host waits for the
-  result and hands it to you. Don't poll.
-- Otherwise the call returns a task stub, `{"taskId": ..., "status": "working"}`. Call
-  `task_result(task_id=...)` right away and repeat while it says `"working"`. Each call
-  waits up to 50 seconds for the result on the server, so don't sleep between calls.
-  After about 10 calls, tell the user the query is still running and give them the taskId.
+`guide_agent` and `search_analyst` can run from minutes to hours. Follow the `task_polling_instructions`
+prompt: with MCP tasks the host waits for the result, otherwise poll `task_result` as the prompt says.
 
 ## Presenting Results — Citation and Evidence Preservation
 

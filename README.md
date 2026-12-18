@@ -125,14 +125,19 @@ Settings → Connected Apps → add MCP server manually:
 |---|---|
 | `task_polling_instructions` | Explains the task-stub fallback (`task_result`) to clients without MCP tasks |
 
-## Skills (Claude Code)
+## Skills
 
-| Skill | Command | Description |
+| Skill | Delivered by | Description |
 |---|---|---|
-| **Setup** | `/plex-search:setup` | Configure MCP server connection |
-| **Search** | `/plex-search:search` | Guide for `guide_agent` and `search_analyst` |
-| **Resolve** | `/plex-search:resolve` | Entity resolution — names to Plex IDs |
-| **API** | `/plex-search:api` | Plex Search REST API — batches, scripts, notebooks, exact search settings, exports |
+| **Search** (`search`) | MCP server and plugin | Guide for `guide_agent` and `search_analyst` |
+| **Resolve** (`resolve`) | MCP server and plugin | Entity resolution: names to Plex IDs |
+| **Setup** (`/plex-search:setup`) | Plugin | Configure the MCP server connection |
+| **API** (`/plex-search:api`) | Plugin | Plex Search REST API: batches, scripts, notebooks, exact search settings, exports |
+
+The server serves `search` and `resolve` to clients that support the Skills over MCP extension
+(SEP-2640), so they track the tools. The plugin carries a copy for clients that don't. The source is
+`search/mcp/skills/`; a test fails if the plugin copy drifts. Gemini CLI loads all four from the
+extension's `skills/` folder.
 
 ## REST API
 

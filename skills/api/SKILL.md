@@ -167,8 +167,9 @@ OpenAPI spec, and tell the user.
     the default puts ESR2 and ESR1 on top; `sim_type=ecfp4&sim_threshold=0.4` puts PTGS2 and PTGS1 there; turning
     expansion off (`sim_type=` empty, or `sim_threshold=1.0`) can leave only a few targets (gefitinib: 2).
     Options: `sim_type` = `sim`, `chem`, `ecfp2`–`ecfp8`, `maccs`, `pubchem`, or empty; ECFP4 thresholds around
-    0.3–0.4 are typical. Rule: use the server default unless the user names settings, their old code set them,
-    or the instructions for the task specify them. Always say which settings you used, and if the results
+    0.3–0.4 are typical. When `sim_threshold` is omitted the API uses 0.55 for `sim`. The Plex web app overrides it with 0.75,
+    a better starting point. Rule: for compound searches pass `sim_threshold=0.75` unless the user names
+    other settings, their old code set them, or the instructions for the task specify them. Always say which settings you used, and if the results
     look dominated by analogs (or too sparse), say so and offer an alternative (e.g. ECFP4 at 0.4, or expansion
     off) rather than switching on your own.
 11. **Rank is not potency.** `rank` reflects how much connected evidence supports a result. Scores are not

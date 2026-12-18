@@ -16,6 +16,9 @@ expression profiles and publications.
   - `api`: using the Plex Search REST API for batches, tables, scripts and exports.
   - `setup`: connecting in Claude Code, claude.ai or Cowork.
 
+  The MCP server also serves `search` and `resolve` to clients that support Skills over MCP, so
+  those clients may list them twice.
+
 ## Sign-in
 
 Sign in with your Plex Search account through OAuth when you first connect (in Claude Code, run

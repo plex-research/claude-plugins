@@ -1,6 +1,6 @@
 {
   "name": "plex-search",
-  "version": "2.1.7",
+  "version": "2.2.0",
   "description": "Skills for using the Plex Search MCP server and REST API — entity resolution, scientific search, AI-guided research analysis, and scripted API access.",
   "author": {
     "name": "Plex Research",
