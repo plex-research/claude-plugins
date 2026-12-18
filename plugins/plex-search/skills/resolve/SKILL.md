@@ -32,8 +32,12 @@ into Plex IDs needed by `search_analyst`.
 ### One term or several?
 
 - **One term:** you get a ranked list of candidates (up to `limit`). Use this whenever you need to
-  choose among candidates: an ambiguous name, a gene symbol that is also an alias, or a profile search
-  under `gds` / `proteomic-profile`.
+  choose among candidates: an ambiguous name, or a gene symbol that is also an alias.
+- **Profiles (`gds` / `proteomic-profile`): always one term.** A compound's name, InChIKey, or Plex ID
+  returns the profiles linked to that compound; a gene's symbol (or, on newer servers, its Plex ID)
+  returns the profiles of that gene's perturbation, under `gds`. Several terms return at most one
+  profile each, often none, and newer servers refuse the call. There can be hundreds of profiles: if
+  exactly `limit` records come back, raise `limit`.
 - **Several terms:** you get **only the top match for each term**, and `limit` is ignored
   (`resolve(["EGFR", "BRAF"], limit=10)` returns one candidate each). There is no list to choose from,
   so check each match's title. If the terms belong to different categories (a compound and a gene),
@@ -46,8 +50,8 @@ into Plex IDs needed by `search_analyst`.
 |---|---|---|---|
 | `"compound"` | Names, SMILES, InChI, ChEMBL IDs, DrugBank IDs | Compound records | Broadest input flexibility |
 | `"target"` | Gene symbols, Entrez Gene IDs | Target records | Use official HGNC symbols |
-| `"gds"` | Gene symbols | **Expression profile** records | NOT gene targets — RNA expression profiles, includes Perturb-Seq |
-| `"proteomic-profile"` | Compound names | **Proteomic profile** records | NOT gene/compound entities — spans `moaa` and `decrypte` datasets |
+| `"gds"` | One gene symbol or Plex ID, or one compound name, InChIKey, or Plex ID | **Expression profile** records | NOT gene targets — RNA expression profiles, includes Perturb-Seq |
+| `"proteomic-profile"` | One compound name, InChIKey, or Plex ID | **Proteomic profile** records | NOT gene/compound entities — spans `moaa` and `decrypte` datasets |
 
 ### Critical: `gds` and `proteomic-profile` Categories
 
@@ -59,6 +63,12 @@ Perturb-Seq profiles are returned under `gds`.
 - **Records say `geneset`.** The records these categories return have `category: "geneset"` (gds
   records carry the tag `gds`), not `"gds"` or `"proteomic-profile"`. Don't filter them by
   `category == "gds"`.
+- **A gene's profiles are its perturbations.** Use these for questions like "which genes go up when
+  TP53 is knocked down?". Keep only records whose `gene_symbol` is your gene: longer symbols match
+  too (`MET` also finds `METTL3`). `pert_type` or `method` says what was done: `knockdown`, `siRNA` and
+  `shRNA` are knockdowns, and so are Perturb-Seq records (`gwps:` IDs), which have neither field; `ko`,
+  `mutation`, `mut` and `overexpression` are different experiments. Older servers leave both fields
+  out: there, read the title.
 - **Direction is part of the ID.** Expression signatures usually come as two IDs, one per
   direction: `|up` (up-regulated genes) and `|dn` (down-regulated genes), e.g.
   `perturbatlas:Perturb_15370|up` and `perturbatlas:Perturb_15370|dn`. Always keep the suffix: the
@@ -107,8 +117,11 @@ resolve(terms=["aspirin"])
 # Resolve a compound by SMILES
 resolve(terms=["CC(=O)Oc1ccccc1C(=O)O"], category="compound")
 
-# Resolve Perturb-Seq profiles for a gene
-resolve(terms=["TP53"], category="gds")
+# List the profiles of a gene's knockdown, knockout, mutation or overexpression
+resolve(terms=["TP53"], category="gds", limit=500)
+
+# List a compound's RNA profiles: one compound per call, with a limit high enough for all of them
+resolve(terms=["palbociclib"], category="gds", limit=500)
 
 # Resolve proteomic profiles for a compound
 resolve(terms=["vorinostat"], category="proteomic-profile")
@@ -141,6 +154,6 @@ Several well-known names of one category can go in a single call, accepting the 
 resolve(terms=["imatinib", "dasatinib", "nilotinib"], category="compound")
 ```
 Check every returned title, and re-resolve any term with no ID, or a doubtful match, on its own to
-see its candidates. Don't mix categories in one call. The IDs can then be passed together to
-`search_analyst` if they share the same category. For more than a handful of terms, use the REST
-API (see the api skill) rather than MCP calls.
+see its candidates. Don't mix categories in one call, and don't batch profile lookups. The IDs can
+then be passed together to `search_analyst` if they share the same category. For more than a handful
+of terms, use the REST API (see the api skill) rather than MCP calls.

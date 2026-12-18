@@ -25,11 +25,19 @@ Convert entity names to Plex IDs. Required before `search_analyst`, optional bef
 
 - `terms`: array of names (gene symbols, compound names, SMILES, ChEMBL IDs)
 - `category` (optional): `"compound"`, `"target"`, `"gds"` (RNA profiles, includes Perturb-Seq), `"proteomic-profile"` (proteomic profiles, spans `moaa`/`decrypte`)
+- `limit` (optional, default 15): most candidates to return for a single term; ignored with several
 
 Category notes:
 - `gds` returns expression profile records, not gene targets. There is no separate `gwps`
   category — Perturb-Seq profiles are returned under `gds`.
 - `proteomic-profile` returns proteomic profile records, not compound entities
+- Look up profiles one compound or gene per call (several terms are refused); if exactly `limit` come
+  back, raise `limit`. A compound's name, InChIKey, or Plex ID returns the profiles linked to it
+- A gene's symbol or Plex ID with `gds` returns the profiles of that gene's perturbation ("genes
+  upregulated by knockdown of TP53"). Keep only records whose `gene_symbol` is that gene. `pert_type` or
+  `method` says how it was perturbed: `knockdown`, `siRNA` and `shRNA` are knockdowns, and so are
+  Perturb-Seq records (`gwps:` IDs), which have neither. IDs end in `|up` (genes that went up) or `|dn`
+  (went down)
 
 Match quality: `resolved-definitive` > `resolved` > `keyword` > `completion` > `fts`
 
